@@ -2,266 +2,208 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7eee8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#4b3032">
   <title>露露，生日快乐！</title>
   <style>
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
     body {
       margin: 0;
-      color: #241d1a;
-      background: #fffaf7;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: white;
+      background: #4b3032;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
       letter-spacing: 0;
-      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
-    button { font: inherit; }
-    .hero {
+    button { border: 0; color: inherit; font: inherit; cursor: pointer; }
+    .page {
+      position: fixed;
+      inset: 0;
       min-height: 100svh;
-      position: relative;
-      display: grid;
-      place-items: center;
       overflow: hidden;
       isolation: isolate;
-      background: #3a2526 url("assets/birthday-hero.png") center/cover no-repeat;
+      background: url("assets/birthday-hero.png") 52% center / cover no-repeat;
     }
-    .hero::before {
+    .page::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(180deg, rgba(25,15,19,.3), rgba(25,15,19,.02) 45%, rgba(25,15,19,.3));
+      background: linear-gradient(180deg, rgba(22,11,15,.42), rgba(22,11,15,.02) 53%, rgba(22,11,15,.66));
     }
-    .hero-content {
-      width: min(920px, 90vw);
-      text-align: center;
-      color: white;
-      text-shadow: 0 2px 22px rgba(20, 8, 12, .35);
-      transform: translateY(-12vh);
-    }
-    .eyebrow {
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(48px, 9vw, 112px);
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: 0;
-    }
-    .lead {
-      max-width: 640px;
-      margin: 20px auto 28px;
-      font-size: clamp(17px, 2vw, 23px);
-      line-height: 1.55;
-      font-weight: 600;
-    }
-    .primary, .wish-button, .icon-button {
-      border: 0;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .primary {
-      min-height: 52px;
-      padding: 0 24px;
-      border-radius: 26px;
-      color: #251a1b;
-      background: rgba(255,255,255,.94);
-      box-shadow: 0 10px 34px rgba(20,8,12,.24);
-      font-weight: 750;
-    }
-    .primary:hover, .wish-button:hover, .icon-button:hover { transform: translateY(-2px); }
-    .primary:active, .wish-button:active, .icon-button:active { transform: scale(.97); }
-    .scroll-cue {
+    .topbar {
       position: absolute;
-      bottom: 20px;
-      left: 50%;
-      color: white;
-      transform: translateX(-50%);
-      font-size: 13px;
-      font-weight: 700;
-      text-shadow: 0 1px 12px rgba(0,0,0,.5);
-    }
-    .toolbar {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top));
+      top: max(14px, env(safe-area-inset-top));
+      left: 16px;
       right: 16px;
-      z-index: 10;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .date {
+      font-size: 12px;
+      font-weight: 750;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0,0,0,.35);
     }
     .icon-button {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      color: white;
-      background: rgba(30,22,25,.48);
+      background: rgba(31,20,24,.42);
       border: 1px solid rgba(255,255,255,.3);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       font-size: 18px;
     }
-    .section {
-      padding: 88px max(20px, calc((100vw - 1120px)/2));
-    }
-    .intro {
-      background: #fffaf7;
+    .content {
+      position: absolute;
+      top: max(88px, calc(env(safe-area-inset-top) + 70px));
+      left: 20px;
+      right: 20px;
       text-align: center;
+      text-shadow: 0 2px 20px rgba(20,8,12,.45);
     }
-    .intro h2, .blessings h2 {
-      max-width: 860px;
-      margin: 0 auto 18px;
-      font-size: clamp(36px, 6vw, 72px);
-      line-height: 1.1;
-      letter-spacing: 0;
+    .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 12vw, 76px);
+      line-height: 1.04;
+      font-weight: 850;
     }
-    .intro p {
-      max-width: 720px;
-      margin: 0 auto;
-      color: #6d605b;
-      font-size: 18px;
-      line-height: 1.8;
-    }
-    .blessings { background: #f3dedd; }
-    .blessings h2 { color: #7e252f; }
-    .blessings-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 34px;
-    }
-    .blessings-head h2 { margin: 0; }
-    .wish-button {
-      flex: 0 0 auto;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 24px;
-      color: white;
-      background: #b63743;
-      box-shadow: 0 8px 22px rgba(126,37,47,.2);
-      font-weight: 700;
-    }
-    .wish-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .wish {
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 22px;
-      border: 1px solid rgba(126,37,47,.12);
-      border-radius: 8px;
-      background: rgba(255,250,247,.9);
-      box-shadow: 0 12px 30px rgba(90,40,42,.08);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-    .wish.visible { opacity: 1; transform: translateY(0); }
-    .wish strong { color: #9b303a; font-size: 14px; }
-    .wish p { margin: 12px 0 0; font-size: 17px; line-height: 1.6; }
-    .finale {
-      min-height: 72svh;
-      display: grid;
-      place-items: center;
-      padding: 90px 20px;
-      text-align: center;
-      color: white;
-      background: #1d242d;
-    }
-    .finale h2 {
-      margin: 0 0 18px;
-      font-size: clamp(44px, 8vw, 94px);
-      line-height: 1.05;
-    }
-    .finale p { max-width: 660px; margin: 0 auto 28px; font-size: 19px; line-height: 1.7; color: #e5e8eb; }
-    .candle { display: inline-block; transition: opacity .4s, transform .4s; }
-    .candle.out { opacity: .25; transform: translateY(8px); }
-    #confetti {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-    }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      z-index: 30;
-      max-width: min(520px, calc(100vw - 32px));
-      padding: 14px 18px;
-      border-radius: 8px;
-      color: white;
-      background: rgba(32,25,27,.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 30px rgba(0,0,0,.2);
-      transform: translate(-50%, 120px);
-      transition: transform .35s ease;
-      text-align: center;
+    .lead {
+      max-width: 520px;
+      margin: 12px auto 0;
+      font-size: clamp(14px, 4vw, 18px);
+      line-height: 1.55;
       font-weight: 650;
     }
-    .toast.show { transform: translate(-50%, 0); }
-    @media (max-width: 760px) {
-      .hero { min-height: 94svh; background-position: 53% center; }
-      .hero-content { transform: translateY(-15vh); }
-      .lead { font-size: 17px; }
-      .section { padding-top: 66px; padding-bottom: 66px; }
-      .blessings-head { display: block; }
-      .wish-button { margin-top: 18px; }
-      .wish-grid { grid-template-columns: 1fr; }
-      .wish { min-height: 138px; }
+    .actions {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      background: rgba(32,22,25,.5);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 12px 36px rgba(20,8,12,.3);
+    }
+    .action {
+      min-width: 0;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 6px;
+      background: rgba(255,255,255,.12);
+      font-size: 12px;
+      font-weight: 750;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .action span { font-size: 20px; line-height: 1; }
+    .action:active { transform: scale(.95); background: rgba(255,255,255,.22); }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: end center;
+      padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+      background: rgba(18,10,14,.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .backdrop.open { opacity: 1; visibility: visible; }
+    .sheet {
+      width: min(100%, 520px);
+      padding: 8px 18px 18px;
+      color: #291f20;
+      border-radius: 8px;
+      background: rgba(255,250,247,.96);
+      box-shadow: 0 20px 60px rgba(20,8,12,.35);
+      transform: translateY(110%);
+      transition: transform .34s cubic-bezier(.2,.8,.2,1);
+      text-align: center;
+    }
+    .backdrop.open .sheet { transform: translateY(0); }
+    .handle { width: 38px; height: 5px; margin: 0 auto 18px; border-radius: 4px; background: #d7cbc7; }
+    .sheet-kicker { color: #a13a44; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+    .sheet h2 { margin: 8px 0 12px; font-size: 29px; line-height: 1.15; }
+    .sheet p { margin: 0; color: #685a56; font-size: 16px; line-height: 1.65; }
+    .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 20px; }
+    .sheet-button {
+      min-height: 48px;
+      border-radius: 6px;
+      color: white;
+      background: #ad3f49;
+      font-weight: 750;
+    }
+    .sheet-button.secondary { color: #4b3c39; background: #eee4e0; }
+    .candle { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+    .candle.out { opacity: .28; transform: translateY(7px); }
+    #confetti { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+    @media (min-width: 700px) {
+      .page { background-position: center; }
+      .content { top: 16vh; }
+      .actions { width: 430px; left: 50%; right: auto; transform: translateX(-50%); }
+    }
+    @media (max-height: 700px) {
+      .content { top: max(62px, calc(env(safe-area-inset-top) + 48px)); }
+      h1 { font-size: 38px; }
+      .lead { margin-top: 7px; font-size: 13px; }
+      .actions { bottom: max(8px, env(safe-area-inset-bottom)); }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <canvas id="confetti"></canvas>
-  <div class="toolbar">
-    <button class="icon-button" id="sound" aria-label="播放音乐" title="播放音乐">♪</button>
-  </div>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Today is all about you</p>
-        <h1>露露，生日快乐</h1>
-        <p class="lead">今天的每一束光、每一颗糖、每一份好运，都想认真地奔向你。</p>
-        <button class="primary" id="openGift">打开你的生日礼物</button>
-      </div>
-      <div class="scroll-cue">向下看看，还有好多祝福 ↓</div>
+  <main class="page">
+    <div class="topbar">
+      <div class="date">Lulu's Birthday</div>
+      <button class="icon-button" id="sound" aria-label="播放生日歌">♪</button>
+    </div>
+    <section class="content">
+      <p class="eyebrow">Today is all about you</p>
+      <h1>露露，生日快乐</h1>
+      <p class="lead">愿每一束光、每一颗糖、每一份好运，都认真地奔向你。</p>
     </section>
-
-    <section class="section intro" id="gift">
-      <h2>新的一岁，继续闪闪发光。</h2>
-      <p>愿你永远拥有做自己的底气，也拥有被偏爱、被理解、被温柔接住的幸运。愿所有热爱都有回应，所有期待都如约而至。</p>
-    </section>
-
-    <section class="section blessings">
-      <div class="blessings-head">
-        <h2>一大堆祝福，全部送给露露。</h2>
-        <button class="wish-button" id="randomWish">再收一条祝福</button>
-      </div>
-      <div class="wish-grid" id="wishGrid"></div>
-    </section>
-
-    <section class="finale">
-      <div>
-        <h2><span class="candle">🕯️</span> 许个愿吧</h2>
-        <p>愿这一刻偷偷收藏你心里的愿望，然后在未来的某一天，给你一个漂亮的答案。</p>
-        <button class="primary" id="blow">吹蜡烛</button>
-      </div>
-    </section>
+    <nav class="actions" aria-label="生日互动">
+      <button class="action" id="gift"><span>🎁</span>拆礼物</button>
+      <button class="action" id="wish"><span>💌</span>收祝福</button>
+      <button class="action" id="candle"><span>🕯️</span>许个愿</button>
+    </nav>
   </main>
-  <div class="toast" id="toast" role="status"></div>
+
+  <div class="backdrop" id="modal" role="dialog" aria-modal="true">
+    <section class="sheet">
+      <div class="handle"></div>
+      <div class="sheet-kicker" id="modalKicker"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <div class="sheet-actions">
+        <button class="sheet-button secondary" id="closeModal">收好啦</button>
+        <button class="sheet-button" id="nextWish">再来一个</button>
+      </div>
+    </section>
+  </div>
 
   <script>
     const wishes = [
@@ -284,24 +226,56 @@
       ["顺遂", "愿所求皆如愿，所行皆坦途，所遇皆美好。"],
       ["长久", "愿好心情长久，好运气长久，爱你的人也一直长久。"]
     ];
+    const modal = document.querySelector("#modal");
+    const kicker = document.querySelector("#modalKicker");
+    const title = document.querySelector("#modalTitle");
+    const text = document.querySelector("#modalText");
+    const next = document.querySelector("#nextWish");
+    let modalMode = "wish";
 
-    const grid = document.querySelector("#wishGrid");
-    wishes.forEach(([title, text], i) => {
-      const item = document.createElement("article");
-      item.className = "wish";
-      item.innerHTML = `<strong>祝你 · ${title}</strong><p>${text}</p>`;
-      grid.appendChild(item);
-      setTimeout(() => item.classList.add("visible"), 100 + i * 55);
-    });
-
-    const toast = document.querySelector("#toast");
-    let toastTimer;
-    function showToast(text) {
-      toast.textContent = text;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    function openModal(mode) {
+      modalMode = mode;
+      if (mode === "gift") {
+        kicker.textContent = "你的生日礼物";
+        title.textContent = "新的一岁，继续闪闪发光";
+        text.textContent = "愿你永远拥有做自己的底气，也拥有被偏爱、被理解、被温柔接住的幸运。";
+        next.textContent = "收一条祝福";
+      } else if (mode === "candle") {
+        kicker.textContent = "许个愿吧";
+        title.innerHTML = '<span class="candle">🕯️</span> 愿望正在发光';
+        text.textContent = "愿这一刻收藏你心里的愿望，然后在未来的某一天，给你一个漂亮的答案。";
+        next.textContent = "吹蜡烛";
+      } else {
+        showRandomWish();
+        next.textContent = "再来一个";
+      }
+      modal.classList.add("open");
     }
+    function showRandomWish() {
+      const wish = wishes[Math.floor(Math.random() * wishes.length)];
+      kicker.textContent = "一大堆祝福 · 全部给露露";
+      title.textContent = `祝你${wish[0]}`;
+      text.textContent = wish[1];
+    }
+    function closeModal() { modal.classList.remove("open"); }
+
+    document.querySelector("#gift").addEventListener("click", () => { openModal("gift"); celebrate(180); });
+    document.querySelector("#wish").addEventListener("click", () => { openModal("wish"); celebrate(70); });
+    document.querySelector("#candle").addEventListener("click", () => openModal("candle"));
+    document.querySelector("#closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    next.addEventListener("click", () => {
+      if (modalMode === "candle") {
+        document.querySelector(".candle").classList.add("out");
+        next.textContent = "愿望已经启程";
+        celebrate(240);
+      } else {
+        modalMode = "wish";
+        showRandomWish();
+        next.textContent = "再来一个";
+        celebrate(70);
+      }
+    });
 
     const canvas = document.querySelector("#confetti");
     const ctx = canvas.getContext("2d");
@@ -315,85 +289,44 @@
     }
     addEventListener("resize", resize);
     resize();
-
-    function celebrate(amount = 160) {
-      const colors = ["#ff5d6c", "#ffd449", "#5ac8fa", "#ffffff", "#ee9bab", "#7dd8a8"];
-      for (let i = 0; i < amount; i++) {
-        pieces.push({
-          x: innerWidth / 2 + (Math.random() - .5) * 160,
-          y: innerHeight * .42,
-          vx: (Math.random() - .5) * 13,
-          vy: -Math.random() * 12 - 4,
-          g: .18 + Math.random() * .1,
-          r: Math.random() * 7 + 3,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          spin: Math.random() * Math.PI
-        });
-      }
+    function celebrate(amount) {
+      const colors = ["#ff5d6c", "#ffd449", "#5ac8fa", "#fff", "#ee9bab", "#7dd8a8"];
+      for (let i = 0; i < amount; i++) pieces.push({
+        x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .45,
+        vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 4,
+        g: .2, r: Math.random() * 6 + 3, color: colors[Math.floor(Math.random() * colors.length)], spin: Math.random() * 3
+      });
       if (pieces.length === amount) requestAnimationFrame(draw);
     }
     function draw() {
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       pieces.forEach(p => {
         p.x += p.vx; p.y += p.vy; p.vy += p.g; p.spin += .13;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.spin);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
-        ctx.restore();
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin); ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore();
       });
-      pieces = pieces.filter(p => p.y < innerHeight + 40);
+      pieces = pieces.filter(p => p.y < innerHeight + 30);
       if (pieces.length) requestAnimationFrame(draw);
-      else ctx.clearRect(0, 0, innerWidth, innerHeight);
     }
 
-    document.querySelector("#openGift").addEventListener("click", () => {
-      celebrate(220);
-      document.querySelector("#gift").scrollIntoView({ behavior: "smooth" });
-      showToast("礼物已打开：愿露露永远被爱与好运包围！");
-    });
-    document.querySelector("#randomWish").addEventListener("click", () => {
-      const wish = wishes[Math.floor(Math.random() * wishes.length)];
-      showToast(`祝你${wish[0]}：${wish[1]}`);
-      celebrate(70);
-    });
-    document.querySelector("#blow").addEventListener("click", (event) => {
-      document.querySelector(".candle").classList.add("out");
-      event.currentTarget.textContent = "愿望已经悄悄启程";
-      celebrate(260);
-      showToast("生日快乐，露露！愿你的愿望全部实现。");
-    });
-
-    let audio;
-    let playing = false;
-    const soundButton = document.querySelector("#sound");
-    function playBirthdayTune() {
+    let audio, playing = false;
+    const sound = document.querySelector("#sound");
+    sound.addEventListener("click", () => {
+      if (playing) return;
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       const notes = [262,262,294,262,349,330,262,262,294,262,392,349,262,262,523,440,349,330,294,466,466,440,349,392,349];
       const durations = [.3,.18,.5,.5,.5,.9,.3,.18,.5,.5,.5,.9,.3,.18,.5,.5,.5,.5,.9,.3,.18,.5,.5,.5,.9];
       let time = audio.currentTime;
-      notes.forEach((freq, i) => {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(.0001, time);
+      notes.forEach((frequency, i) => {
+        const osc = audio.createOscillator(), gain = audio.createGain();
+        osc.frequency.value = frequency; gain.gain.setValueAtTime(.0001, time);
         gain.gain.exponentialRampToValueAtTime(.08, time + .02);
         gain.gain.exponentialRampToValueAtTime(.0001, time + durations[i]);
-        osc.connect(gain).connect(audio.destination);
-        osc.start(time);
-        osc.stop(time + durations[i] + .03);
+        osc.connect(gain).connect(audio.destination); osc.start(time); osc.stop(time + durations[i] + .03);
         time += durations[i];
       });
-      playing = true;
-      soundButton.textContent = "♫";
-      showToast("生日歌已播放 ♪");
-      setTimeout(() => { playing = false; soundButton.textContent = "♪"; }, (time - audio.currentTime) * 1000);
-    }
-    soundButton.addEventListener("click", () => {
-      if (!playing) playBirthdayTune();
-      else showToast("生日歌正在播放中 ♪");
+      playing = true; sound.textContent = "♫";
+      setTimeout(() => { playing = false; sound.textContent = "♪"; }, (time - audio.currentTime) * 1000);
     });
   </script>
 </body>
